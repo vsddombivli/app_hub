@@ -1,391 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#7a1e2b" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>Vardhman Sanskar Dham — App Hub</title>
-<link rel="icon" href="images/guru-logo.png">
-<link rel="apple-touch-icon" href="images/guru-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7f8"><title>VSD Hub | Volunteer Applications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 <style>
-  :root{
-    --ink:#241a15;
-    --ink-soft:#6b5c50;
-    --canvas:#fbf6ec;
-    --maroon:#8a1f22;
-    --maroon-dim:#6c161c;
-    --marigold:#e89a2c;
-    --gold-light:#f6c977;
-    --teal:#2a4a44;
-    --sand:#ecdfc5;
-    --card:#ffffff;
-    --shadow-sm: 0 1px 2px rgba(36,26,21,.05);
-    --shadow-md: 0 10px 28px -14px rgba(36,26,21,.28);
-    --shadow-lg: 0 18px 44px -18px rgba(36,26,21,.35);
-    --radius: 18px;
-  }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--canvas);
-    color:var(--ink);
-    font-family:'Manrope',sans-serif;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:env(safe-area-inset-bottom);
-    overflow-x:hidden;
-  }
-
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    background:
-      radial-gradient(120% 90% at 50% -20%, #fff3d9 0%, transparent 55%),
-      linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dim) 100%);
-    padding:calc(env(safe-area-inset-top) + 18px) 20px 34px;
-    border-radius:0 0 28px 28px;
-  }
-  .hero-inner{
-    max-width:640px; margin:0 auto;
-    display:flex; flex-direction:column; align-items:center; text-align:center;
-  }
-  .logo-frame{
-    width:132px; height:132px; border-radius:50%;
-    background:#fffaf0;
-    padding:5px;
-    box-shadow:var(--shadow-lg), 0 0 0 3px rgba(246,201,119,.55);
-    margin-bottom:14px;
-    animation:rise .5s ease both;
-  }
-  .logo-frame img{
-    width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;
-    object-position:50% 30%;
-  }
-  .hero h1{
-    font-family:'Fraunces',serif; font-weight:700; font-size:22px; color:#fff;
-    margin:0 0 4px; letter-spacing:.2px; animation:rise .5s .05s ease both;
-  }
-  .hero p{
-    margin:0; font-size:13.5px; color:rgba(255,255,255,.82); font-weight:500;
-    animation:rise .5s .1s ease both;
-  }
-  @keyframes rise{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
-
-  /* ---------- CATEGORY QUICK NAV ---------- */
-  .quicknav-wrap{
-    background:var(--canvas);
-    position:sticky; top:0; z-index:20;
-    padding:10px 0 8px;
-    box-shadow:0 6px 14px -10px rgba(36,26,21,.18);
-  }
-  .quicknav{
-    display:flex; gap:8px; overflow-x:auto; padding:0 16px;
-    scrollbar-width:none;
-  }
-  .quicknav::-webkit-scrollbar{display:none;}
-  .chip{
-    flex:none; display:flex; align-items:center; gap:6px;
-    background:var(--card); border:1px solid var(--sand); color:var(--ink);
-    font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px;
-    cursor:pointer; white-space:nowrap; transition:.15s ease;
-    box-shadow:var(--shadow-sm);
-  }
-  .chip.active{ background:var(--maroon); border-color:var(--maroon); color:#fff; }
-  .chip iconify-icon{ font-size:15px; }
-
-  /* ---------- CRUMBS ---------- */
-  #crumbBar{
-    max-width:680px;margin:0 auto; display:none; align-items:center; gap:6px; flex-wrap:wrap;
-    font-size:13px; color:var(--ink-soft); padding:14px 20px 0;
-  }
-  #crumbBar button{
-    background:none;border:none;font:inherit;color:var(--maroon);cursor:pointer;padding:3px 6px;
-    border-radius:6px; font-weight:600;
-  }
-  #crumbBar button:active{background:var(--sand);}
-  #crumbBar .sep{color:#d3c4a6;}
-
-  main{ max-width:680px; margin:0 auto; padding:18px 16px 60px; }
-
-  .category{ margin-bottom:30px; }
-  .category-head{
-    display:flex; align-items:center; gap:10px; margin-bottom:14px; scroll-margin-top:64px;
-  }
-  .category-head .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--marigold); flex:none;
-  }
-  .category-head h2{
-    font-family:'Fraunces',serif; font-weight:600; font-size:17px; margin:0; color:var(--teal);
-  }
-  .category-head .rule{ flex:1; height:1px; background:var(--sand); }
-
-  .grid{
-    display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:12px;
-  }
-
-  .tile{
-    background:var(--card);
-    border:1px solid var(--sand);
-    border-radius:var(--radius);
-    padding:16px 10px 12px;
-    display:flex; flex-direction:column; align-items:center; text-align:center; gap:9px;
-    cursor:pointer; text-decoration:none; color:inherit;
-    box-shadow:var(--shadow-sm);
-    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
-    position:relative;
-    -webkit-user-select:none; user-select:none;
-  }
-  .tile:active{ transform:scale(.96); box-shadow:var(--shadow-sm); }
-  @media (hover:hover){
-    .tile:hover{ transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:var(--gold-light); }
-  }
-  .tile:focus-visible{ outline:2px solid var(--maroon); outline-offset:2px; }
-  .tile .icon-wrap{
-    width:48px;height:48px;border-radius:14px;
-    background:linear-gradient(160deg, rgba(138,31,34,.09), rgba(232,154,44,.20));
-    display:flex;align-items:center;justify-content:center;color:var(--maroon);
-    flex:none;
-  }
-  .tile .icon-wrap iconify-icon{ font-size:24px; }
-  .tile .name{ font-weight:700; font-size:12.5px; line-height:1.3; color:var(--ink); }
-  .tile .folder-badge{
-    position:absolute; top:8px; right:8px; color:#c7b593; font-size:13px; display:flex;
-  }
-
-  #empty{
-    text-align:center; padding:70px 20px; color:var(--ink-soft);
-  }
-  #empty .icon-wrap{
-    margin:0 auto 14px; width:56px;height:56px; border-radius:16px;
-    background:var(--sand); color:#a9906a; display:flex; align-items:center; justify-content:center;
-  }
-  #empty .icon-wrap iconify-icon{ font-size:26px; }
-  #empty p{ margin:0; font-size:14px; }
-
-  /* skeleton loading */
-  .skeleton-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:12px; }
-  .skel-tile{
-    height:96px; border-radius:var(--radius); background:linear-gradient(100deg, var(--sand) 20%, #f5ead0 40%, var(--sand) 60%);
-    background-size:200% 100%; animation:shimmer 1.4s ease-in-out infinite;
-  }
-  @keyframes shimmer{ 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
-
-  footer{
-    text-align:center; padding:24px 20px calc(24px + env(safe-area-inset-bottom));
-    font-size:11.5px; color:#b3a68f; display:flex; align-items:center; justify-content:center; gap:6px;
-  }
-  footer iconify-icon{ font-size:13px; }
+:root{--blue:#0070f2;--blue2:#0057d2;--ink:#1d2d3e;--muted:#556b82;--line:#d9e0e7;--bg:#f5f7f8;--surface:#fff;--shadow:0 2px 5px #23394d1a,0 8px 18px #23394d0c;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:26px;padding:0 clamp(18px,4vw,56px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.brand-mark{width:44px;height:38px;background:linear-gradient(135deg,#08a4ff,#0070f2);clip-path:polygon(0 0,100% 0,70% 100%,0 100%);color:white;font-size:20px;font-weight:800;letter-spacing:-2px;padding:6px 11px}.brand-name{font-size:16px;font-weight:700;letter-spacing:-.3px}.brand-name small{display:block;color:#738496;font-size:11px;font-weight:500;margin-top:2px}.home-select{background:none;border:0;color:#26384a;font-weight:650;font-size:16px;display:flex;align-items:center;gap:10px;padding:10px}.home-select svg{color:#52677b}.searchbox{margin-left:auto;max-width:520px;flex:1;position:relative}.searchbox input{width:100%;height:42px;border:1px solid #b8c5d1;border-radius:22px;background:#f8fafb;padding:0 42px 0 18px;outline:none}.searchbox input:focus{border:2px solid var(--blue);background:white}.searchbox svg{position:absolute;right:14px;top:12px;color:#34495d}.top-actions{display:flex;gap:8px}.quiet{border:1px solid transparent;background:transparent;color:#354b60;border-radius:8px;padding:9px 12px;font-weight:600}.quiet:hover{background:#f0f4f7}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:20px;background:#eaf3ff;color:#0057b8;padding:7px 11px;font-size:12px;font-weight:650}.hero{padding:32px clamp(20px,4vw,60px) 26px;background:linear-gradient(110deg,#eaf4ff 0%,#f4f8fb 54%,#fff 100%);border-bottom:1px solid var(--line)}.hero-inner{max-width:1500px;margin:auto;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{text-transform:uppercase;letter-spacing:1.3px;font-size:10px;color:#54718c;font-weight:700;margin-bottom:9px}.hero h1{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 8px;letter-spacing:-1.1px}.hero p{margin:0;color:#52677c}.hero-right{display:flex;gap:10px;align-items:center}.date-label{color:#63768a;font-size:12px}.launchbar{background:white;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:9;overflow:hidden}.catalogs{max-width:1500px;margin:auto;display:flex;align-items:stretch;gap:4px;overflow:auto;padding:0 clamp(12px,3vw,50px);scrollbar-width:none}.catalogs::-webkit-scrollbar{display:none}.catalog-tab{border:0;border-bottom:3px solid transparent;background:none;color:#26384a;white-space:nowrap;padding:16px 18px 13px;font-weight:650;font-size:14px}.catalog-tab:hover{background:#f6f9fb}.catalog-tab.active{color:var(--blue);border-bottom-color:var(--blue)}main{max-width:1500px;margin:0 auto;padding:28px clamp(20px,4vw,60px) 70px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.4px}.section-head p{color:#6c7d8e;margin:5px 0 0;font-size:13px}.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}.tile{min-height:166px;background:white;border:1px solid #d8e0e7;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;text-align:left;text-decoration:none;color:inherit;position:relative;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;cursor:pointer}.tile:hover{transform:translateY(-3px);border-color:#8bbcff;box-shadow:0 8px 22px #1d47721f}.tile:focus-visible{outline:3px solid #8bbcff;outline-offset:2px}.tile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.tile-icon{height:46px;width:46px;border-radius:13px;background:#eaf3ff;display:grid;place-items:center;color:#0070f2;flex:none}.tile-icon iconify-icon{font-size:25px}.tile-arrow{color:#7b8da0}.tile-name{font-weight:650;font-size:15px;line-height:1.35;margin-top:20px}.tile-sub{font-size:12px;color:#708194;margin-top:7px}.folder-tag{position:absolute;right:18px;bottom:18px;font-size:10px;color:#62768b;background:#f0f4f7;border-radius:10px;padding:4px 8px}.empty{padding:56px 20px;text-align:center;color:#63778b;background:white;border:1px dashed #c7d1da;border-radius:14px}.crumbs{font-size:13px;color:#74869a;margin:0 0 18px;display:flex;align-items:center;gap:8px}.crumbs button{border:0;background:none;padding:0;color:#0064d9;font-weight:600}.footer{padding:24px;text-align:center;color:#8292a2;font-size:11px;border-top:1px solid var(--line)}
+/* administrator */
+.screen{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto}.admin-top{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,56px)}.admin-top h1{font-size:17px;margin:0}.admin-wrap{max-width:1180px;margin:auto;padding:38px 22px 70px}.login-card{max-width:430px;margin:7vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow)}.login-card h2{margin:0 0 7px;font-size:24px}.login-card p{color:#687b8e;margin:0 0 24px;line-height:1.5}.field{margin:0 0 15px}.field label{display:block;font-size:12px;font-weight:650;color:#40566b;margin-bottom:6px}.field input,.field select{height:40px;width:100%;border:1px solid #bcc9d4;border-radius:7px;padding:0 11px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus{border:2px solid var(--blue)}.btn{border:1px solid #0070f2;background:#0070f2;color:white;border-radius:7px;padding:10px 15px;font-weight:650}.btn:hover{background:#0057d2}.btn.secondary{background:white;color:#0064d9}.btn.ghost{border-color:transparent;background:transparent;color:#0064d9}.btn.danger{background:#b00;border-color:#b00}.error{color:#b00;font-size:12px;min-height:18px;margin-top:10px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.admin-head h2{font-size:26px;margin:0 0 6px}.admin-head p{margin:0;color:#718397}.admin-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px}.admin-tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:12px 16px;color:#42586d;font-weight:650}.admin-tabs button.active{border-bottom-color:var(--blue);color:var(--blue)}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}.summary{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.summary strong{font-size:24px;display:block}.summary span{color:#728498;font-size:12px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid #e7edf1;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h3{font-size:15px;margin:0}.panel-body{padding:18px}.catalog-admin{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.admin-item{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center}.admin-item .tile-icon{width:38px;height:38px}.admin-item .desc{min-width:0;flex:1}.admin-item strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.admin-item small{color:#75869a}.admin-item button{padding:7px 9px}.inv-table{width:100%;border-collapse:collapse}.inv-table th,.inv-table td{text-align:left;padding:12px 10px;border-bottom:1px solid #e8edf1;font-size:12px}.inv-table th{color:#61768a;font-weight:650;background:#f8fafb}.status{display:inline-flex;align-items:center;gap:6px;font-weight:650}.status i{width:7px;height:7px;border-radius:50%;background:#8998a6}.status.online{color:#188038}.status.online i{background:#188038}.status.offline{color:#b00}.status.offline i{background:#b00}.config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.full{grid-column:1/-1}.hint{color:#77899a;font-size:11px;line-height:1.45;margin:5px 0 0}.modal-backdrop{position:fixed;inset:0;background:#10263b80;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:28px 14px;overflow:auto}.modal{width:min(760px,100%);background:#fff;border-radius:14px;box-shadow:0 20px 60px #10263b45;padding:24px}.modal h2{font-size:20px;margin:0 0 6px}.modal .sub{color:#708297;font-size:12px;margin:0 0 20px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:12px;border-top:1px solid #e5ebf0}.tools{display:flex;gap:8px}.hidden{display:none!important}@media(max-width:680px){.topbar{gap:6px;padding:0 12px}.brand{min-width:0}.brand-name{display:none}.home-select{font-size:14px}.searchbox{max-width:none}.top-actions .quiet{padding:8px}.hero-inner{align-items:flex-start;flex-direction:column}.hero-right{width:100%;justify-content:space-between}.catalog-tab{padding:14px 12px 11px}.tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;min-height:150px}.tile-name{font-size:13px;margin-top:15px}.summary-grid{grid-template-columns:1fr}.config-grid{grid-template-columns:1fr}.full{grid-column:auto}.inv-table{min-width:700px}.panel-body.table-wrap{overflow:auto}.admin-head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-
-<div class="hero">
-  <div class="hero-inner">
-    <div class="logo-frame"><img src="images/guru-logo.png" alt="Vardhman Sanskar Dham"></div>
-    <h1>Vardhman Sanskar Dham</h1>
-    <p>Volunteer app hub — everything in one place</p>
-  </div>
-</div>
-
-<div class="quicknav-wrap">
-  <div id="crumbBar"></div>
-  <div class="quicknav" id="quicknav"></div>
-</div>
-
-<main id="main">
-  <div class="skeleton-grid">
-    <div class="skel-tile"></div><div class="skel-tile"></div><div class="skel-tile"></div>
-    <div class="skel-tile"></div><div class="skel-tile"></div><div class="skel-tile"></div>
-  </div>
-</main>
-
-<footer><iconify-icon icon="mdi:hand-heart-outline"></iconify-icon> Configuration managed by the admin team</footer>
-
+<header class="topbar" id="hubBar"><div class="brand"><div class="brand-mark">VSD</div><div class="brand-name">Vardhman Sanskar Dham<small>Volunteer applications</small></div></div><button class="home-select" aria-label="Home">Home <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="searchbox"><input id="search" type="search" placeholder="Search applications" aria-label="Search applications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><div class="top-actions"><button class="quiet" id="adminOpen" title="Administrator">⚙ <span class="admin-label">Administrator</span></button></div></header>
+<section class="hero"><div class="hero-inner"><div><div class="eyebrow">VSD Digital Workplace</div><h1>Application launchpad</h1><p>Open the tools and services used across Vardhman Sanskar Dham.</p></div><div class="hero-right"><span class="pill"><span>●</span> Volunteer workspace</span><span class="date-label" id="today"></span></div></div></section>
+<nav class="launchbar"><div class="catalogs" id="catalogs" aria-label="Application catalogs"></div></nav>
+<main id="main"><div class="empty">Loading applications…</div></main><footer class="footer">VSD Hub · Application access managed by the administrator team</footer>
+<section class="screen hidden" id="adminScreen" aria-label="Administrator console"><header class="admin-top"><div class="brand"><div class="brand-mark">VSD</div><h1>Hub administration</h1></div><div class="tools"><button class="btn ghost" id="backHub">← Back to hub</button><button class="btn secondary hidden" id="signOut">Sign out</button></div></header><main class="admin-wrap" id="adminMain"></main></section>
 <script>
- // ====== CONFIGURE THESE ======
-  const SUPABASE_URL = "https://npaikbbvarcsxykmogeo.supabase.co";
-  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wYWlrYmJ2YXJjc3h5a21vZ2VvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNTcxNzIsImV4cCI6MjA5OTkzMzE3Mn0.zwIfRfHttsYmATkl751GWa1VJE2qUgN5Jxq53tNYSpM";
-  // ==============================
-
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  db: { schema: 'vsd_hub' }
-});
-const main = document.getElementById('main');
-const crumbBar = document.getElementById('crumbBar');
-const quicknav = document.getElementById('quicknav');
-
-let allTiles = [];
-let stack = []; // stack of tile ids representing current drill-down path
-
-// category -> icon shown in the quick-nav chip (falls back to the first
-// tile's icon in that category if not listed here)
-const CATEGORY_ICON_FALLBACK = 'mdi:shape-outline';
-
-// Old admin.html (pre-Iconify) saved bare Lucide-style names. Lucide and
-// the Material Design Icons set don't share naming conventions for the
-// same concept, so a simple "mdi:" prefix only fixes names that happen
-// to coincide. This maps the rest explicitly.
-const LEGACY_ICON_MAP = {
-  'app-window':'mdi:application-outline','users':'mdi:account-group','user-check':'mdi:account-check',
-  'clipboard-list':'mdi:clipboard-text-outline','gamepad-2':'mdi:gamepad-variant','layout-grid':'mdi:view-grid',
-  'scan-line':'mdi:line-scan','id-card':'mdi:card-account-details','list-checks':'mdi:format-list-checks',
-  'badge-check':'mdi:check-decagram','banknote':'mdi:cash','baby':'mdi:baby-face-outline',
-  'building-2':'mdi:office-building','sparkles':'mdi:creation','award':'mdi:trophy-award','mic':'mdi:microphone',
-  'package':'mdi:package-variant','shopping-cart':'mdi:cart','flame':'mdi:fire','map-pin':'mdi:map-marker',
-  'landmark':'mdi:bank','corner-down-right':'mdi:subdirectory-arrow-right','inbox':'mdi:inbox-outline',
-};
-
-function iconTag(name, extraAttrs=''){
-  let key = (name || 'mdi:apps').trim();
-  if(LEGACY_ICON_MAP[key]){
-    key = LEGACY_ICON_MAP[key];
-  } else if(key && !key.includes(':')){
-    key = 'mdi:' + key;
-  }
-  return `<iconify-icon icon="${key}" ${extraAttrs}></iconify-icon>`;
-}
-
-function childrenOf(id){
-  return allTiles
-    .filter(t => t.parent_id === id)
-    .sort((a,b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name));
-}
-
-function categories(){
-  const roots = allTiles.filter(t => t.parent_id === null);
-  const cats = [...new Set(roots.map(t => t.category))];
-  return cats.sort((a,b)=>a.localeCompare(b));
-}
-
-function categoryIcon(cat){
-  const first = allTiles.find(t => t.parent_id===null && t.category===cat);
-  return first ? first.icon : CATEGORY_ICON_FALLBACK;
-}
-
-function renderQuicknav(){
-  if(stack.length > 0){ quicknav.style.display = 'none'; return; }
-  const cats = categories();
-  if(cats.length === 0){ quicknav.style.display = 'none'; return; }
-  quicknav.style.display = 'flex';
-  quicknav.innerHTML = cats.map(cat => `
-    <button class="chip" data-cat="${escapeHtml(cat)}">
-      ${iconTag(categoryIcon(cat))}<span>${escapeHtml(cat)}</span>
-    </button>
-  `).join('');
-  quicknav.querySelectorAll('.chip').forEach(chip=>{
-    chip.addEventListener('click', ()=>{
-      const id = 'cat-' + slug(chip.dataset.cat);
-      document.getElementById(id)?.scrollIntoView({ behavior:'smooth', block:'start' });
-    });
-  });
-}
-
-function slug(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-'); }
-
-function renderCrumbs(){
-  if(stack.length === 0){ crumbBar.style.display = 'none'; crumbBar.innerHTML=''; return; }
-  crumbBar.style.display = 'flex';
-  const path = [{id:null,label:'All apps'}, ...stack.map(id => ({id, label: allTiles.find(t=>t.id===id)?.name || ''}))];
-  crumbBar.innerHTML = path.map((p,i) => {
-    const isLast = i === path.length-1;
-    const label = isLast ? `<strong style="color:var(--ink)">${escapeHtml(p.label)}</strong>` : `<button data-jump="${i}">${escapeHtml(p.label)}</button>`;
-    return i === 0 ? label : `<span class="sep">/</span>${label}`;
-  }).join('');
-  crumbBar.querySelectorAll('button[data-jump]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const idx = parseInt(btn.dataset.jump,10);
-      stack = idx === 0 ? [] : stack.slice(0, idx);
-      render();
-    });
-  });
-}
-
-function tileEl(tile){
-  const isFolder = !tile.url;
-  const wrapper = document.createElement(isFolder ? 'div' : 'a');
-  wrapper.className = 'tile';
-  wrapper.tabIndex = 0;
-  if(!isFolder){
-    wrapper.href = tile.url;
-    wrapper.target = '_blank';
-    wrapper.rel = 'noopener';
-  }
-  wrapper.innerHTML = `
-    <div class="icon-wrap">${iconTag(tile.icon)}</div>
-    <div class="name">${escapeHtml(tile.name)}</div>
-    ${isFolder ? `<div class="folder-badge">${iconTag('mdi:subdirectory-arrow-right')}</div>` : ''}
-  `;
-  if(isFolder){
-    wrapper.addEventListener('click', ()=>{ stack.push(tile.id); render(); window.scrollTo({top:0, behavior:'smooth'}); });
-    wrapper.addEventListener('keydown', e=>{ if(e.key==='Enter'){ stack.push(tile.id); render(); } });
-  }
-  return wrapper;
-}
-
-function escapeHtml(s){
-  return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function emptyState(msg){
-  return `<div id="empty"><div class="icon-wrap">${iconTag('mdi:inbox-outline')}</div><p>${escapeHtml(msg)}</p></div>`;
-}
-
-function render(){
-  renderCrumbs();
-  renderQuicknav();
-  main.innerHTML = '';
-
-  if(stack.length === 0){
-    const cats = categories();
-    if(cats.length === 0){
-      main.innerHTML = emptyState('No apps configured yet.');
-      return;
-    }
-    cats.forEach(cat=>{
-      const section = document.createElement('div');
-      section.className = 'category';
-      section.id = 'cat-' + slug(cat);
-      section.innerHTML = `<div class="category-head"><span class="dot"></span><h2>${escapeHtml(cat)}</h2><div class="rule"></div></div>`;
-      const grid = document.createElement('div');
-      grid.className = 'grid';
-      const tiles = allTiles.filter(t=>t.parent_id===null && t.category===cat)
-        .sort((a,b)=> a.sort_order - b.sort_order || a.name.localeCompare(b.name));
-      tiles.forEach(t => grid.appendChild(tileEl(t)));
-      section.appendChild(grid);
-      main.appendChild(section);
-    });
-  } else {
-    const currentId = stack[stack.length-1];
-    const kids = childrenOf(currentId);
-    if(kids.length === 0){
-      main.innerHTML = emptyState('Nothing inside this yet.');
-      return;
-    }
-    const grid = document.createElement('div');
-    grid.className = 'grid';
-    kids.forEach(t => grid.appendChild(tileEl(t)));
-    main.appendChild(grid);
-  }
-}
-
-async function load(){
-  const { data, error } = await sb.from('tiles').select('*');
-  if(error){
-    main.innerHTML = emptyState("Couldn't load apps: " + error.message);
-    return;
-  }
-  allTiles = data;
-  render();
-}
-
-load();
-</script>
-</body>
-</html>
+// This anon key is a public client key. Never put a Supabase service-role or Management API token in this file.
+const HUB_URL='https://npaikbbvarcsxykmogeo.supabase.co';
+const HUB_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wYWlrYmJ2YXJjc3h5a21vZ2VvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNTcxNzIsImV4cCI6MjA5OTkzMzE3Mn0.zwIfRfHttsYmATkl751GWa1VJE2qUgN5Jxq53tNYSpM';
+const sb=supabase.createClient(HUB_URL,HUB_ANON_KEY,{db:{schema:'vsd_hub'}});
+const $=s=>document.querySelector(s), main=$('#main'), catalogs=$('#catalogs'), adminScreen=$('#adminScreen'), adminMain=$('#adminMain');
+let tiles=[], configs=[], currentGroup='', drill=[];
+const icons={"mdi:application-outline":"▦","mdi:receipt":"▤","mdi:gift":"♧","mdi:account-group":"♙","mdi:account-check":"✓","mdi:monitor":"▣","mdi:clipboard-text-outline":"☷","mdi:trophy":"♜","mdi:map-marker":"⌖","mdi:truck":"⇥","mdi:cart":"▱","mdi:heart":"♡","mdi:fire":"♨","mdi:book-open-variant":"▤","mdi:trophy-award":"♜","mdi:star":"☆","mdi:gamepad-variant":"⌘","mdi:television":"▣","mdi:microphone":"♬","mdi:camera":"◉","mdi:image":"▧","mdi:check-decagram":"✓","mdi:package-variant":"▣","mdi:warehouse":"▤","mdi:calendar":"▦","mdi:format-list-checks":"☷","mdi:vote":"✓","mdi:dice-5":"⚄","mdi:creation":"✦","mdi:bank":"▥","mdi:office-building":"▤","mdi:bell":"♧","mdi:megaphone":"◖","mdi:ticket":"▤","mdi:wallet":"▰","mdi:cash":"₹","mdi:handshake":"♧","mdi:folder":"▰","mdi:view-grid":"▦","mdi:cog":"⚙","mdi:card-account-details":"▤","mdi:line-scan":"⌗","mdi:printer":"▤","mdi:send":"➤","mdi:shield-check":"✓","mdi:baby-face-outline":"◉","mdi:crown":"♛","mdi:subdirectory-arrow-right":"↗"};
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function icon(name){let k=(name||'mdi:application-outline').trim();if(!k.includes(':'))k='mdi:'+k;return `<iconify-icon aria-hidden="true" icon="${esc(k)}"></iconify-icon>`}
+function groupList(){return [...new Set(tiles.filter(t=>!t.parent_id).map(t=>t.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+function kids(id){return tiles.filter(t=>t.parent_id===id).sort((a,b)=>a.sort_order-b.sort_order||a.name.localeCompare(b.name))}
+function renderTabs(){const gs=groupList();if(!gs.includes(currentGroup))currentGroup=gs[0]||'';catalogs.innerHTML=gs.map(g=>`<button class="catalog-tab ${g===currentGroup?'active':''}" data-group="${esc(g)}">${esc(g)}</button>`).join('');catalogs.querySelectorAll('button').forEach(b=>b.onclick=()=>{currentGroup=b.dataset.group;drill=[];renderHub()})}
+function tileNode(t){let a=document.createElement(t.url?'a':'button');a.className='tile';a.innerHTML=`<span class="tile-top"><span class="tile-icon">${icon(t.icon)}</span><span class="tile-arrow">${t.url?'↗':'›'}</span></span><span class="tile-name">${esc(t.name)}</span><span class="tile-sub">${t.url?'Open application':`${kids(t.id).length} applications`}</span>${t.url?'':'<span class="folder-tag">Catalog</span>'}`;if(t.url){a.href=t.url;a.target='_blank';a.rel='noopener noreferrer'}else a.onclick=()=>{drill.push(t.id);renderHub()};return a}
+function renderHub(){renderTabs();let q=$('#search').value.trim().toLowerCase();if(drill.length){let active=tiles.find(t=>t.id===drill.at(-1));let crumbs=`<div class="crumbs"><button data-home>All catalogs</button><span>›</span>${drill.map((id,i)=>`${i?' <span>›</span> ':''}<button data-crumb="${i}">${esc(tiles.find(t=>t.id===id)?.name||'')}</button>`).join('')}</div>`;let arr=kids(drill.at(-1)).filter(t=>!q||t.name.toLowerCase().includes(q));main.innerHTML=crumbs+`<div class="section-head"><div><h2>${esc(active?.name||'Catalog')}</h2><p>Choose an application to continue</p></div></div>`;main.querySelector('[data-home]').onclick=()=>{drill=[];renderHub()};main.querySelectorAll('[data-crumb]').forEach(b=>b.onclick=()=>{drill=drill.slice(0,+b.dataset.crumb+1);renderHub()});drawTiles(arr);return}
+let arr=tiles.filter(t=>!t.parent_id&&t.category===currentGroup&&(!q||t.name.toLowerCase().includes(q)||t.category.toLowerCase().includes(q)));main.innerHTML=`<div class="section-head"><div><h2>${esc(currentGroup||'Application catalogs')}</h2><p>${arr.length} ${arr.length===1?'application':'applications'} in this catalog</p></div></div>`;drawTiles(arr)}
+function drawTiles(arr){let grid=document.createElement('div');grid.className='tile-grid';arr.forEach(t=>grid.appendChild(tileNode(t)));main.appendChild(arr.length?grid:Object.assign(document.createElement('div'),{className:'empty',textContent:'No matching applications found.'}))}
+async function loadHub(){const {data,error}=await sb.from('tiles').select('*').order('sort_order');if(error){main.innerHTML=`<div class="empty">Could not load the application catalog. ${esc(error.message)}</div>`;return}tiles=data||[];renderHub()}
+$('#search').addEventListener('input',renderHub);$('#today').textContent=new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date());
+// Admin screen is part of this page; authentication and allowlist remain in Supabase.
+$('#adminOpen').onclick=()=>{adminScreen.classList.remove('hidden');history.replaceState(null,'','#admin');adminInit()};$('#backHub').onclick=()=>{adminScreen.classList.add('hidden');history.replaceState(null,'',location.pathname+location.search)};$('#signOut').onclick=async()=>{await sb.auth.signOut();adminInit()};if(location.hash==='#admin'){adminScreen.classList.remove('hidden')}
+function loginView(err=''){adminMain.innerHTML=`<div class="login-card"><div class="eyebrow">Restricted access</div><h2>Administrator sign in</h2><p>Sign in with an approved VSD Hub administrator account to manage catalogs, applications, and Supabase inventory.</p><form id="loginForm"><div class="field"><label>Email</label><input name="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input name="password" type="password" autocomplete="current-password" required></div><button class="btn" style="width:100%">Sign in</button><div class="error">${esc(err)}</div></form></div>`;$('#loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const {error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){loginView(error.message);return}adminInit()}}
+async function adminInit(){const {data:{user}}=await sb.auth.getUser();if(!user){$('#signOut').classList.add('hidden');loginView();return}const {data:ad,error:ae}=await sb.from('admins').select('id').eq('id',user.id).maybeSingle();if(error||ae||!ad){$('#signOut').classList.remove('hidden');adminMain.innerHTML=`<div class="login-card"><h2>Administrator access required</h2><p>This account is signed in but is not on the VSD Hub admin allowlist.</p><div class="error">${esc(ae?.message||'Ask an existing administrator to approve this account in Supabase.')}</div></div>`;return}$('#signOut').classList.remove('hidden');await adminLoad()}
+async function adminLoad(){let [tr,cr]=await Promise.all([sb.from('tiles').select('*').order('sort_order'),sb.from('app_configs').select('*')]);if(tr.error){adminMain.innerHTML=`<div class="empty">${esc(tr.error.message)}<br>Run the updated schema SQL to enable Supabase inventory.</div>`;return}tiles=tr.data||[];configs=cr.data||[];renderAdmin('catalogs')}
+function renderAdmin(tab){let groups=groupList(),appTiles=tiles.filter(t=>!!t.url);adminMain.innerHTML=`<div class="admin-head"><div><div class="eyebrow">VSD Hub control center</div><h2>Application administration</h2><p>Maintain catalog groups, launch tiles, and Supabase project inventory.</p></div><button class="btn" id="newTile">＋ Add application</button></div><div class="summary-grid"><div class="summary"><strong>${groups.length}</strong><span>Catalog groups</span></div><div class="summary"><strong>${tiles.length}</strong><span>Launchpad tiles</span></div><div class="summary"><strong>${appTiles.length}</strong><span>Linked applications</span></div></div><div class="admin-tabs"><button data-tab="catalogs" class="${tab==='catalogs'?'active':''}">Catalogs & tiles</button><button data-tab="inventory" class="${tab==='inventory'?'active':''}">Supabase inventory</button></div><div id="adminContent"></div>`;$('#newTile').onclick=()=>editTile();adminMain.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>renderAdmin(b.dataset.tab));let content=$('#adminContent');if(tab==='catalogs'){content.innerHTML=groups.map(g=>`<section class="panel"><div class="panel-head"><h3>${esc(g)}</h3><button class="btn secondary" data-add="${esc(g)}">＋ Add tile</button></div><div class="panel-body"><div class="catalog-admin">${tiles.filter(t=>!t.parent_id&&t.category===g).map(t=>adminTile(t)).join('')}</div></div></section>`).join('')||'<div class="empty">Create the first catalog group and application tile.</div>';content.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>editTile(null,b.dataset.add));content.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editTile(tiles.find(t=>t.id===b.dataset.edit)));content.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteTile(b.dataset.del))}else renderInventory(content,appTiles)}
+function adminTile(t){return `<div class="admin-item"><span class="tile-icon">${icon(t.icon)}</span><div class="desc"><strong>${esc(t.name)}</strong><small>${t.url?'Application link':'Catalog folder'}</small></div><button class="btn secondary" data-edit="${t.id}">Edit</button><button class="btn ghost" data-del="${t.id}" aria-label="Delete">✕</button></div>`}
+function renderInventory(container,apps){if(!apps.length){container.innerHTML='<div class="empty">Add a linked application tile first, then maintain its Supabase details here.</div>';return}container.innerHTML=`<section class="panel"><div class="panel-head"><h3>Connected Supabase projects</h3><button class="btn secondary" id="refreshStatuses">↻ Check live status</button></div><div class="panel-body table-wrap"><table class="inv-table"><thead><tr><th>Application / project</th><th>Project status</th><th>Database available</th><th>Media available</th><th>Schema / tables</th><th>Action</th></tr></thead><tbody>${apps.map(t=>{let c=configs.find(x=>x.tile_id===t.id)||{};return `<tr><td><strong>${esc(t.name)}</strong><br><span style="color:#75869a">${esc(c.project_name||'Project details not configured')}</span></td><td><span class="status" id="status-${t.id}"><i></i>Checking…</span></td><td>${esc(formatBytes(c.database_available_bytes))}${c.database_total_bytes?` / ${esc(formatBytes(c.database_total_bytes))} total`:''}</td><td>${esc(formatBytes(c.media_available_bytes))}${c.media_total_bytes?` / ${esc(formatBytes(c.media_total_bytes))} total`:''}<br><small>${c.storage_updated_at?'Updated '+esc(new Date(c.storage_updated_at).toLocaleDateString()):'Not recorded'}</small></td><td>${esc(c.schema_name||'—')}<br><small id="tables-${t.id}">${esc((c.schema_tables||[]).join(', ')||'Tables not loaded')}</small></td><td><button class="btn secondary" data-config="${t.id}">Maintain</button></td></tr>`}).join('')}</tbody></table></div><div class="panel-body"><p class="hint">Live status checks whether the project’s public Auth health endpoint responds. Storage figures are the latest values recorded by an administrator; Supabase account quota/usage requires a protected Management API integration.</p></div></section>`;container.querySelectorAll('[data-config]').forEach(b=>b.onclick=()=>editConfig(apps.find(t=>t.id===b.dataset.config)));$('#refreshStatuses').onclick=()=>checkAll(apps);checkAll(apps)}
+function formatBytes(n){if(n===null||n===undefined||n==='')return 'Not recorded';n=Number(n);if(!Number.isFinite(n))return 'Not recorded';let u=['B','KB','MB','GB','TB'],i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return `${n.toFixed(i?1:0)} ${u[i]}`}
+async function checkAll(apps){for(const t of apps){let c=configs.find(x=>x.tile_id===t.id)||{},el=$(`#status-${CSS.escape(t.id)}`);if(!c.supabase_url){el.className='status offline';el.innerHTML='<i></i>Not configured';continue}el.className='status';el.innerHTML='<i></i>Checking…';try{let ctl=new AbortController();let timer=setTimeout(()=>ctl.abort(),7000);let res=await fetch(c.supabase_url.replace(/\/$/,'')+'/auth/v1/health',{headers:{apikey:c.anon_key||c.publishable_key||''},signal:ctl.signal});clearTimeout(timer);el.className='status '+(res.ok?'online':'offline');el.innerHTML=`<i></i>${res.ok?'Active':'Inactive'}`}catch{el.className='status offline';el.innerHTML='<i></i>Inactive / unreachable'}if(c.schema_name){let {data,error}=await sb.rpc('list_schema_tables',{p_schema_name:c.schema_name});let target=$(`#tables-${CSS.escape(t.id)}`);if(target&&!error&&data)target.textContent=data.map(x=>x.table_name).join(', ')||'No tables found';else if(target&&error)target.textContent='Table listing unavailable; run updated schema SQL'}}}
+async function editConfig(tile){let c=configs.find(x=>x.tile_id===tile.id)||{};let prior=document.querySelector('.modal-backdrop');prior?.remove();let back=document.createElement('div');back.className='modal-backdrop';back.innerHTML=`<div class="modal"><h2>Supabase project details</h2><p class="sub">${esc(tile.name)} · Stored for admin inventory; client keys are not service-role secrets.</p><form id="configForm"><div class="config-grid"><input type="hidden" name="tile_id" value="${tile.id}">${field('Project name','project_name',c.project_name,'e.g. VSD Donations',false)}${field('Supabase account email','account_email',c.account_email,'Account owner email')}${field('Supabase project URL','supabase_url',c.supabase_url,'https://your-project.supabase.co',true)}${field('Schema name','schema_name',c.schema_name,'public / app schema')}${field('Anon key','anon_key',c.anon_key,'Public anon key',true)}${field('Publishable key','publishable_key',c.publishable_key,'sb_publishable_…',true)}${field('Database available (bytes)','database_available_bytes',c.database_available_bytes,'Latest recorded available capacity')}${field('Media storage available (bytes)','media_available_bytes',c.media_available_bytes,'Latest recorded available capacity')}${field('Database total (bytes)','database_total_bytes',c.database_total_bytes,'Optional quota')}${field('Media storage total (bytes)','media_total_bytes',c.media_total_bytes,'Optional quota')}${field('Related schema tables','schema_tables',(c.schema_tables||[]).join(', '),'Optional comma-separated notes',true)}</div><p class="hint">To see a project’s current status use “Check live status.” Storage values are admin-recorded until a protected Management API service is added. Keep service-role and Management API tokens out of this page.</p><div class="error" id="configError"></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelConfig">Cancel</button><button class="btn">Save project details</button></div></form></div>`;document.body.appendChild(back);$('#cancelConfig').onclick=()=>back.remove();back.onclick=e=>{if(e.target===back)back.remove()};$('#configForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.currentTarget),db=num(f.get('database_available_bytes')),media=num(f.get('media_available_bytes')),storageChanged=db!==num(c.database_available_bytes)||media!==num(c.media_available_bytes),payload={tile_id:tile.id,project_name:f.get('project_name').trim()||null,account_email:f.get('account_email').trim()||null,supabase_url:f.get('supabase_url').trim()||null,schema_name:f.get('schema_name').trim()||null,anon_key:f.get('anon_key').trim()||null,publishable_key:f.get('publishable_key').trim()||null,database_available_bytes:db,media_available_bytes:media,database_total_bytes:num(f.get('database_total_bytes')),media_total_bytes:num(f.get('media_total_bytes')),schema_tables:String(f.get('schema_tables')||'').split(',').map(x=>x.trim()).filter(Boolean),storage_updated_at:storageChanged?new Date().toISOString():(c.storage_updated_at||null)};let {error}=await sb.from('app_configs').upsert(payload,{onConflict:'tile_id'});if(error){$('#configError').textContent=error.message;return}back.remove();await adminLoad();renderAdmin('inventory')}}
+function field(label,name,value='',placeholder='',full=false){return `<div class="field ${full?'full':''}"><label>${label}</label><input name="${name}" value="${esc(value??'')}" placeholder="${esc(placeholder)}" ${name.endsWith('_bytes')?'inputmode="numeric"':''}></div>`}function num(x){return x===''?null:Number.isFinite(Number(x))?Number(x):null}
+async function editTile(t=null,group=''){let groups=groupList(),back=document.createElement('div');back.className='modal-backdrop';let isNew=!t;back.innerHTML=`<div class="modal"><h2>${isNew?'Add application tile':'Edit application tile'}</h2><p class="sub">Organize tiles under a catalog group, as in a launchpad.</p><form id="tileForm"><div class="config-grid">${field('Application / folder name','name',t?.name||'','e.g. Kids Attendance') }<div class="field"><label>Catalog group</label><input name="category" list="groups" value="${esc(group||t?.category||'')}" placeholder="e.g. Community Services" required><datalist id="groups">${groups.map(g=>`<option>${esc(g)}</option>`).join('')}</datalist></div>${field('Application URL (leave blank for catalog folder)','url',t?.url||'','https://…',true)}${field('Icon name','icon',t?.icon||'mdi:application-outline','mdi:account-group')}</div><div class="hint">Folders can contain child tiles in Supabase. This editor manages top-level launchpad tiles. Existing nested folders remain available.</div><div class="error" id="tileError"></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelTile">Cancel</button><button class="btn">${isNew?'Add tile':'Save changes'}</button></div></form></div>`;document.body.appendChild(back);$('#cancelTile').onclick=()=>back.remove();back.onclick=e=>{if(e.target===back)back.remove()};$('#tileForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.currentTarget),payload={name:f.get('name').trim(),category:f.get('category').trim(),url:f.get('url').trim()||null,icon:f.get('icon').trim()||'mdi:application-outline',parent_id:null};let res=isNew?await sb.from('tiles').insert({...payload,sort_order:tiles.filter(x=>!x.parent_id&&x.category===payload.category).length}):await sb.from('tiles').update(payload).eq('id',t.id);if(res.error){$('#tileError').textContent=res.error.message;return}back.remove();await adminLoad();renderAdmin('catalogs')}}
+async function deleteTile(id){let t=tiles.find(x=>x.id===id);if(!confirm(`Delete “${t?.name||'tile'}” and its nested tiles?`))return;let {error}=await sb.from('tiles').delete().eq('id',id);if(error){alert(error.message);return}await adminLoad()}
+loadHub();if(!adminScreen.classList.contains('hidden'))adminInit();
+</script></body></html>
