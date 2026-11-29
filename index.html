@@ -59,8 +59,9 @@ async function adminInit(){
   adminMain.innerHTML='<div class="login-card"><h2>Checking administrator access…</h2><p>Please wait while VSD Hub verifies your session.</p></div>';
   try{
     const {data,error}=await sb.auth.getUser();
-    if(error)throw error;
     const user=data?.user;
+    const noSession=error&&(error.name==='AuthSessionMissingError'||/auth session missing/i.test(error.message||''));
+    if(error&&!noSession)throw error;
     if(!user){loginView();return}
     adminMain.innerHTML='<div class="login-card"><h2>Loading administration…</h2><p>Verifying your administrator access.</p></div>';
     const {data:ad,error:ae}=await sb.from('admins').select('id').eq('id',user.id).maybeSingle();
