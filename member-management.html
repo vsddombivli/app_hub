@@ -31,7 +31,7 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const URL_HUB='https://npaikbbvarcsxykmogeo.supabase.co';
 const KEY='sb_publishable_cEvAGfHSEJFv4VmxJ_4I_g_FuiwMTuh'; // public client key
 // Deployment gate only, not a security boundary. Enable after shared-project Auth review.
-const ENABLE_NEW_ACCOUNT_OTP = false;
+const ENABLE_NEW_ACCOUNT_OTP = true;
 const hub=createClient(URL_HUB,KEY,{db:{schema:'vsd_hub'}});
 const $=id=>document.getElementById(id);const fields=form=>form.elements;
 let ctx=null,directory=null,adminData=null,busy=false,activePanel=null,refreshSerial=0;
